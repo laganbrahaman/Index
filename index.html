@@ -1,0 +1,234 @@
+script async="async" data-cfasync="false" src="//pl27547765.revenuecpmgate.com/4cb11fedb70277a5d11a35eb2eb0667e/invoke.js"></script>
+<div id="container-4cb11fedb70277a5d11a35eb2eb0667e"></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diwali Wishes</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(to right, #ffecd2, #fcb69f);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            color: #333;
+            text-align: center;
+            position: relative;
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 90%;
+            animation: fadeIn 1.5s ease-out;
+            border: 2px solid #ff7e5f;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            color: #ff6e40;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #ff914d;
+            font-size: 1.8em;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 3px solid #ffd166;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            animation: bounceIn 1s ease-out;
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 1; }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: #555;
+        }
+        input[type="text"] {
+            width: calc(100% - 20px);
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #ff7e5f;
+            border-radius: 8px;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #ff7e5f;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        button:hover {
+            background-color: #ff5e3b;
+            transform: translateY(-2px);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .share-link-container {
+            margin-top: 25px;
+            width: 100%;
+            display: none; /* Initially hidden */
+        }
+        #shareLink {
+            width: calc(100% - 22px);
+            padding: 12px;
+            border: 1px dashed #ff7e5f;
+            border-radius: 8px;
+            background-color: #fff9f5;
+            color: #333;
+            font-size: 0.9em;
+            cursor: pointer;
+            word-break: break-all;
+            text-align: left;
+            box-sizing: border-box;
+        }
+        .copy-button {
+            background-color: #4CAF50;
+            margin-top: 10px;
+            padding: 10px 20px;
+            width: auto;
+        }
+        .copy-button:hover {
+            background-color: #45a049;
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ffd700; /* Gold */
+            border-radius: 50%;
+            opacity: 0;
+            animation: confetti-fall 3s forwards;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        .confetti.red { background-color: #ff6347; } /* Tomato */
+        .confetti.blue { background-color: #6495ed; } /* CornflowerBlue */
+        .confetti.green { background-color: #32cd32; } /* LimeGreen */
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotateZ(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(100vh) rotateZ(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="greeting">Happy Diwali!</h1>
+        <h2 id="senderMessage"></h2>
+        
+        <!-- गणेश जी की GIF इमेज यहां आएगी -->
+        <img src="https://i.ibb.co/L5hY63N/ganesh.gif" alt="Lord Ganesha">
+
+        <div id="nameInputSection">
+            <label for="userName">अपना नाम लिखें:</label>
+            <input type="text" id="userName" placeholder="आपका नाम">
+            <button onclick="generateLink()">लिंक बनाएँ और शेयर करें</button>
+        </div>
+
+        <div class="share-link-container" id="shareLinkContainer">
+            <label>यह लिंक कॉपी करके शेयर करें:</label>
+            <input type="text" id="shareLink" readonly>
+            <button class="copy-button" onclick="copyLink()">कॉपी करें</button>
+        </div>
+    </div>
+
+    <script>
+        const greetingElement = document.getElementById('greeting');
+        const senderMessageElement = document.getElementById('senderMessage');
+        const userNameInput = document.getElementById('userName');
+        const shareLinkContainer = document.getElementById('shareLinkContainer');
+        const shareLinkInput = document.getElementById('shareLink');
+
+        // URL से नाम प्राप्त करें
+        const urlParams = new URLSearchParams(window.location.search);
+        const senderName = urlParams.get('from');
+
+        if (senderName) {
+            senderMessageElement.textContent = `आपको ${decodeURIComponent(senderName)} की ओर से!`;
+            greetingElement.style.display = 'block'; // Ensure greeting is visible
+            document.getElementById('nameInputSection').style.display = 'none'; // Hide input for receiver
+            document.getElementById('shareLinkContainer').style.display = 'none'; // Hide share link for receiver
+            triggerConfetti(); // Trigger confetti for receiver
+        } else {
+            senderMessageElement.textContent = ``; // No sender name initially
+            greetingElement.textContent = 'आपको और आपके परिवार को!'; // Default greeting
+            document.getElementById('nameInputSection').style.display = 'block';
+            triggerConfetti(); // Trigger confetti on initial load
+        }
+
+        function generateLink() {
+            const name = userNameInput.value.trim();
+            if (name) {
+                const currentUrl = window.location.origin + window.location.pathname;
+                const newLink = `${currentUrl}?from=${encodeURIComponent(name)}`;
+                shareLinkInput.value = newLink;
+                shareLinkContainer.style.display = 'block';
+                document.getElementById('nameInputSection').style.display = 'none'; // Hide input after generating link
+                greetingElement.textContent = 'आपका लिंक तैयार है!';
+                senderMessageElement.textContent = 'इसे दूसरों के साथ शेयर करें!';
+                triggerConfetti();
+            } else {
+                alert('कृपया अपना नाम दर्ज करें!');
+            }
+        }
+
+        function copyLink() {
+            shareLinkInput.select();
+            shareLinkInput.setSelectionRange(0, 99999); /* For mobile devices */
+            document.execCommand('copy');
+            alert('लिंक कॉपी हो गया है!');
+        }
+
+        function triggerConfetti() {
+            const colors = ['#ffd700', '#ff6347', '#6495ed', '#32cd32']; // Gold, Tomato, CornflowerBlue, LimeGreen
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                document.body.appendChild(confetti);
+
+                confetti.addEventListener('animationend', () => {
+                    confetti.remove();
+                });
+            }
+        }
+    </script>
+</body>/storage/emulated/0/Venter/HopWeb/Projects/My Websj
+</html>
+<script async="async" data-cfasync="false" src="//pl27547765.revenuecpmgate.com/4cb11fedb70277a5d11a35eb2eb0667e/invoke.js"></script>
+<div id="container-4cb11fedb70277a5d11a35eb2eb0667e"></div>
